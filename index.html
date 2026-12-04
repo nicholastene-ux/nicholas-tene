@@ -614,8 +614,8 @@ header .nav{margin-left:auto}
 </div>
 <div class="hero-art swan-art" aria-hidden="false">
 <a class="runway-reel" id="runway-reel" href="#reel"><span aria-hidden="true">▶</span>Watch reel · 1:18</a>
-<button class="runway-pulse" id="runway-pulse" type="button" title="Closer In The Dark" aria-pressed="false" aria-label="Play site music">Play music</button>
-<audio id="site-score" src="media/closer-in-the-dark-site.mp3" loop preload="none" aria-label="Closer In The Dark"></audio>
+<button class="runway-pulse" id="runway-pulse" type="button" title="Runway · Dark Hypnotic" aria-pressed="false" aria-label="Play site music">Play music</button>
+<audio id="site-score" src="media/dark-hypnotic-site.mp3" loop preload="none" aria-label="Runway · Dark Hypnotic"></audio>
 <video autoplay muted loop playsinline preload="metadata" poster="media/open_runway_poster.jpg" aria-label="Models in sheer white gowns walk a hazy runway as the lighting shifts to moody red and a cool-blue spotlight"><source src="media/open_runway.mp4" type="video/mp4"></video>
 </div>
 </section>
@@ -1366,10 +1366,13 @@ header .nav{margin-left:auto}
     var p=pv.play(); if(p&&p.catch)p.catch(function(){});
   });
 
-  /* Site score — "Closer In The Dark". Off until the user toggles. Ducks under video. */
+  /* Site score — "Runway · Dark Hypnotic". Off until the user toggles. Ducks under video.
+     New bed is ~14 dB louder than the previous score; keep the element volume gentle. */
   var sndBtn=document.getElementById('snd');
   var pulseBtn=document.getElementById('runway-pulse');
   var score=document.getElementById('site-score');
+  var SCORE_VOL=0.35;
+  if(score) score.volume=SCORE_VOL;
   var bed={on:false};
   var requestId=0;
   var MUSIC_OFF='Play music';
