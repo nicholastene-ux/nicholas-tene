@@ -91,6 +91,10 @@ h1 em{font-weight:400;color:#b7a28b}
 .story-card[data-pv]{cursor:pointer}
 .story-card .pv-btn{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid #c8ac8780;padding:7px 10px;white-space:nowrap}
 .story-card[data-pv]:hover .pv-btn{background:var(--gold);color:#0b0a09}
+.story-card:has(.film-preview) .card-bottom{flex-direction:column;align-items:flex-start;gap:12px}
+.story-card .film-preview{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;background:#eadfce;color:#171311;font:600 14px/1.2 Arial,sans-serif;text-transform:none;letter-spacing:0;text-decoration:none}
+.story-card .film-preview:hover{background:#fff2dc}
+.story-card .film-preview:focus-visible{outline:3px solid white;outline-offset:3px}
 .story-card .soon{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#8d847a;white-space:nowrap}
 #pv{border:0;padding:0;background:transparent;max-width:92vw;max-height:90vh}
 #pv::backdrop{background:#050404e8}
@@ -903,7 +907,7 @@ header .nav{margin-left:auto}
 <h3>The Mesh</h3>
 <p>A sequin top on a wire hanger. It opens its eyes. Then he puts it on.</p>
 </div>
-<span class="pv-btn">▶ Preview</span>
+<a class="film-preview" href="media/68a4fcd5.mp4" aria-label="Watch The Mesh preview, 12 seconds"><span aria-hidden="true">▶</span> Watch preview · 0:12</a>
 </div>
 </article>
 <article class="story-card" data-pv="pv-plumage" data-title="Plumage · The Black Swan">
@@ -936,7 +940,7 @@ header .nav{margin-left:auto}
 <h3>Walk for Me</h3>
 <p>A dart from the shadows. She catches it in couture, hits the floor, and smiles.</p>
 </div>
-<span class="pv-btn">▶ Preview</span>
+<a class="film-preview" href="media/04d5a62d.mp4" aria-label="Watch Walk for Me preview, 14 seconds"><span aria-hidden="true">▶</span> Watch preview · 0:14</a>
 </div>
 </article>
 </div>
@@ -1252,8 +1256,10 @@ header .nav{margin-left:auto}
   function closePv(){pv.pause();pv.innerHTML='';pv.removeAttribute('src');pv.load();if(d.open)d.close();duck(false)}
   document.querySelectorAll('[data-pv]:not(.ch-btn)').forEach(function(c){
     c.addEventListener('click',function(e){
-      if(e.target.closest && e.target.closest('a')) return;
+      var link=e.target.closest && e.target.closest('a');
+      if(link && (!link.classList.contains('film-preview') || !d.showModal || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
       var tp=document.getElementById(c.dataset.pv); if(!tp) return;
+      if(link)e.preventDefault();
       pv.innerHTML=''; pv.appendChild(tp.content.cloneNode(true)); pv.load();
       pt.textContent=(c.dataset.title||'')+' · Preview';
       d.showModal();
@@ -1265,7 +1271,7 @@ header .nav{margin-left:auto}
   var closeBtn=document.getElementById('pv-close');
   if(closeBtn) closeBtn.addEventListener('click',closePv);
   d.addEventListener('click',function(e){if(e.target===d)closePv()});
-  d.addEventListener('close',function(){pv.pause();duck(false)});
+  d.addEventListener('close',function(){if(!d.open){pv.pause();duck(false)}});
 
   /* Sound reels: silent loop, click plays the full cut with sound and ducks the bed */
   function resetSoundReel(vid){
