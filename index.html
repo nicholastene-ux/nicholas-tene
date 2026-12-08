@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nicholas Tene — Fashion, Beauty &amp; Story Films</title>
+<meta name="description" content="Nicholas Tene directs fashion and beauty films. SAG-AFTRA actor, Strasberg-trained, making AI cinema in Brooklyn.">
+<link rel="canonical" href="https://nicholastene-ux.github.io/nicholas-tene/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nicholas Tene · Dark March">
+<meta property="og:title" content="Nicholas Tene — Fashion, Beauty &amp; Story Films">
+<meta property="og:description" content="Nicholas Tene directs fashion and beauty films. SAG-AFTRA actor, Strasberg-trained, making AI cinema in Brooklyn.">
+<meta property="og:url" content="https://nicholastene-ux.github.io/nicholas-tene/">
+<meta property="og:image" content="https://nicholastene-ux.github.io/nicholas-tene/media/open_runway_poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="708">
+<meta property="og:image:alt" content="Models in sheer white gowns on a hazy runway">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0d0d">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%230e0d0d%22/%3E%3Ctext%20x%3D%2216%22%20y%3D%2223.5%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2CTimes%20New%20Roman%2Cserif%22%20font-size%3D%2220%22%20fill%3D%22%23c6a982%22%3EN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,7 +158,10 @@ footer{border-top:1px solid var(--rule);padding:22px 5vw;display:flex;justify-co
 .contact-form input:focus,.contact-form textarea:focus{border-color:var(--gold)}
 .contact-form textarea::placeholder{color:#6f6861}
 .contact-form button{justify-self:start;cursor:pointer;margin-top:4px}
-.tiny{margin-top:18px;color:#716a63;font-size:8px;letter-spacing:.08em;line-height:1.5}
+.tiny{margin-top:18px;color:#8a837b;font-size:11px;letter-spacing:.08em;line-height:1.5}
+.form-status{margin:0;min-height:1.5em;font-size:12px;line-height:1.5;color:var(--dim)}
+.form-status.err{color:#d98c7a}
+.form-status a{color:var(--gold);text-decoration:underline}
 
 @media(max-width:800px){header{height:62px;padding:0 6vw}
 .nav{gap:12px;font-size:7px}
@@ -1017,7 +1033,7 @@ header .nav{margin-left:auto}
 <a href="https://www.instagram.com/dark_march/">Instagram @DARK_MARCH</a>
 <a href="https://www.tiktok.com/@darkmarch4">TikTok @darkmarch4</a>
 </div>
-<form class="contact-form" action="mailto:nicholastene@gmail.com?subject=New%20project%20inquiry" method="post" enctype="text/plain">
+<form class="contact-form" id="contact-form" action="mailto:nicholastene@gmail.com?subject=New%20project%20inquiry" method="post" enctype="text/plain" novalidate>
 <div class="field-row">
 <label><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
 <label><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
@@ -1025,6 +1041,7 @@ header .nav{margin-left:auto}
 <label><span>Brand or project</span><input type="text" name="brand_or_project"></label>
 <label><span>Message</span><textarea name="message" rows="5" placeholder="Tell me about the collection, timeline, and where the film will live." required></textarea></label>
 <button type="submit" class="button primary">Send</button>
+<p class="form-status" id="form-status" role="status" aria-live="polite"></p>
 </form>
 <p class="tiny">Or just email me. I read everything.</p>
 </section>
@@ -1436,6 +1453,32 @@ header .nav{margin-left:auto}
   });
 })();
 
+</script>
+<script>
+/* Contact form: open the visitor's email app with the message filled in.
+   A plain mailto form post sends nothing on most phones, so build the email here. */
+(function(){
+  var f=document.getElementById('contact-form'), st=document.getElementById('form-status');
+  if(!f||!st) return;
+  var to='nicholastene@gmail.com';
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    st.className='form-status';
+    if(!f.checkValidity()){
+      st.className='form-status err';
+      st.textContent='Please add your name, a valid email, and a message.';
+      var bad=f.querySelector(':invalid'); if(bad) bad.focus();
+      return;
+    }
+    var v=function(n){return (f.elements[n].value||'').trim();};
+    var name=v('name'), email=v('email'), brand=v('brand_or_project'), msg=v('message');
+    var subject='New project inquiry'+(brand?' · '+brand:'')+' · '+name;
+    var body='Name: '+name+'\nEmail: '+email+(brand?'\nBrand or project: '+brand:'')+'\n\n'+msg;
+    var href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    window.location.href=href;
+    st.innerHTML='Your email app should open with the message ready to send. If it didn’t, email <a href="'+href.replace(/"/g,'&quot;')+'">'+to+'</a> directly.';
+  });
+})();
 </script>
 </body>
 </html>
