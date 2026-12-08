@@ -593,6 +593,21 @@ header .nav{margin-left:auto}
   .regina-pair{grid-template-columns:1fr;max-width:420px;gap:28px}
 }
 
+/* Landing page fixes: about credentials, reel height, channel row, one-offs grid */
+.about-creds{list-style:none;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px 22px}
+.about-creds li{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.about-portrait{width:100%;max-width:360px;aspect-ratio:4/5;object-fit:cover;display:block;margin-bottom:24px}
+#reel-frame{width:min(560px,100%,calc((100svh - 190px) * .75));max-width:none}
+.channel-wrap{position:relative}
+@media(max-width:800px){
+  .channel-wrap:after{content:"";position:absolute;top:0;right:0;bottom:20px;width:44px;pointer-events:none;background:linear-gradient(90deg,#0e0d0d00,#0e0d0d)}
+  .channel-wrap.at-end:after{opacity:0}
+  .exp-grid .exp-card:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/9}
+}
+@media(max-width:520px){
+  #reel-frame{width:100%}
+}
+
 </style>
 <body>
 <div id="crt" aria-hidden="true" aria-label="Broadcast starting. Click or press any key to skip.">
@@ -732,6 +747,7 @@ header .nav{margin-left:auto}
 </div>
 <p>A short wave across the films. Tune one, then preview it.</p>
 </div>
+<div class="channel-wrap">
 <div class="channel-bar" role="tablist" aria-label="Film channels">
 <button type="button" class="ch-btn" role="tab" aria-selected="false" data-ch="CH 03" data-title="Nickolazei" data-genre="Body horror" data-loop="media/nk_loop.mp4" data-poster="media/nk_poster.jpg" data-pv="pv-nk" data-log="A body-horror ballet. The performance doesn’t end when the eyes start to bleed.">
 <span class="ch-k">CH 03</span><span class="ch-n">Nickolazei</span>
@@ -757,6 +773,7 @@ header .nav{margin-left:auto}
 <button type="button" class="ch-btn" role="tab" data-ch="CH 10" data-title="The Audition" data-genre="One-room drama" data-loop="media/aud_loop.mp4" data-poster="media/aud_poster.jpg" data-pv="pv-aud" data-log="A man confronts the silence of an empty theatre — and realizes he no longer needs permission.">
 <span class="ch-k">CH 10</span><span class="ch-n">The Audition</span>
 </button>
+</div>
 </div>
 <div class="crt-set">
 <div class="crt-bezel">
@@ -814,7 +831,9 @@ header .nav{margin-left:auto}
 <figure><img src="media/lb_fashion_visor.jpg" alt="Sculptural visor couture look from The Architect">
 <figcaption>Visor</figcaption></figure>
 </div>
+<!-- Hidden until thearchitectfilm.com is live. Remove the comment marks to bring it back.
 <a class="look-link" href="https://thearchitectfilm.com" rel="noopener" target="_blank">thearchitectfilm.com ↗</a>
+-->
 </div>
 </section>
 
@@ -1018,7 +1037,14 @@ header .nav{margin-left:auto}
 <p class="tagline">Actor &amp; AI Director</p>
 </div>
 <div>
+<!-- Portrait slot: add <img class="about-portrait" src="media/your-portrait.jpg" alt="Nicholas Tene"> here when a portrait is ready. -->
 <p>I bring human emotion to machine vision to find the pulse behind the couture.</p>
+<p>I’m a SAG-AFTRA actor, trained at the Lee Strasberg Theatre &amp; Film Institute. Today I direct fashion, beauty and story films with AI from Brooklyn, and every one starts where my acting did: with a character worth watching.</p>
+<ul class="about-creds">
+<li>SAG-AFTRA</li>
+<li>Lee Strasberg Theatre &amp; Film Institute</li>
+<li>Brooklyn, NY</li>
+</ul>
 </div>
 </div>
 </section>
@@ -1040,10 +1066,10 @@ header .nav{margin-left:auto}
 </div>
 <label><span>Brand or project</span><input type="text" name="brand_or_project"></label>
 <label><span>Message</span><textarea name="message" rows="5" placeholder="Tell me about the collection, timeline, and where the film will live." required></textarea></label>
-<button type="submit" class="button primary">Send</button>
+<button type="submit" class="button primary">Send by email ↗</button>
 <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
 </form>
-<p class="tiny">Or just email me. I read everything.</p>
+<p class="tiny">Send opens your email app with the message ready to go. Or just email me. I read everything.</p>
 </section>
 </main>
 <footer>
@@ -1372,8 +1398,24 @@ header .nav{margin-left:auto}
     };
     tuneTimer=setTimeout(apply, reduce?0:180);
   }
-  buttons.forEach(function(b){b.addEventListener('click',function(){tune(b)})});
-  tune(document.querySelector('.ch-btn.is-on')||buttons[0]);
+  var chBar=document.querySelector('.channel-bar'), chWrap=document.querySelector('.channel-wrap');
+  function showInBar(btn,smooth){
+    if(!chBar||!btn) return;
+    var left=btn.offsetLeft-chBar.offsetLeft, right=left+btn.offsetWidth;
+    var target=null;
+    if(left<chBar.scrollLeft) target=left-8;
+    else if(right>chBar.scrollLeft+chBar.clientWidth) target=right-chBar.clientWidth+40;
+    if(target===null) return;
+    if(chBar.scrollTo) chBar.scrollTo({left:Math.max(0,target),behavior:(smooth&&!reduce)?'smooth':'auto'});
+    else chBar.scrollLeft=Math.max(0,target);
+  }
+  function markEnd(){ if(chBar&&chWrap) chWrap.classList.toggle('at-end',chBar.scrollLeft+chBar.clientWidth>=chBar.scrollWidth-4); }
+  if(chBar){ chBar.addEventListener('scroll',markEnd,{passive:true}); window.addEventListener('resize',markEnd); }
+  buttons.forEach(function(b){b.addEventListener('click',function(){tune(b);showInBar(b,true)})});
+  var firstOn=document.querySelector('.ch-btn.is-on')||buttons[0];
+  tune(firstOn);
+  showInBar(firstOn,false); markEnd();
+  window.addEventListener('load',function(){showInBar(document.querySelector('.ch-btn.is-on'),false);markEnd();});
   if(chPlay) chPlay.addEventListener('click',function(){
     var id=chPlay.dataset.pv, tp=id&&document.getElementById(id);
     if(!tp) return;
