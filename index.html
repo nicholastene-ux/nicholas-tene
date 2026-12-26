@@ -615,6 +615,16 @@ header .nav{margin-left:auto}
   #reel-frame{width:100%}
 }
 
+/* Accessibility revisions: preserve the editorial preview treatment. */
+.pv-btn{display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
+.pv-btn:focus-visible,.ch-btn:focus-visible,.tap-play:focus-visible,.reel-play:focus-visible,.ch-play-inline:focus-visible,.contact-form button:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.contact-form .form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.contact-form .form-actions .button{margin:0}
+.contact-form .copy-fallback[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){
+  .story-card:hover .story-bg,.fx-tilt:hover{transform:none!important}
+  *,*::before,*::after{scroll-behavior:auto!important}
+}
 </style>
 <body>
 <div id="crt" aria-hidden="true" aria-label="Broadcast starting. Click or press any key to skip.">
@@ -652,7 +662,7 @@ header .nav{margin-left:auto}
 <a class="runway-reel" id="runway-reel" href="#reel"><span aria-hidden="true">▶</span>Watch reel · 1:18</a>
 <button class="runway-pulse" id="runway-pulse" type="button" title="Runway · Dark Hypnotic" aria-pressed="false" aria-label="Play site music">Play music</button>
 <audio id="site-score" src="media/dark-hypnotic-site-soft.mp3" loop preload="none" aria-label="Runway · Dark Hypnotic"></audio>
-<video autoplay muted loop playsinline preload="metadata" poster="media/open_runway_poster.jpg" aria-label="Models in sheer white gowns walk a hazy runway as the lighting shifts to moody red and a cool-blue spotlight"><source src="media/open_runway.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/open_runway_poster.jpg" aria-label="Models in sheer white gowns walk a hazy runway as the lighting shifts to moody red and a cool-blue spotlight"><source data-src="media/open_runway.mp4" type="video/mp4"></video>
 </div>
 </section>
 
@@ -668,51 +678,51 @@ header .nav{margin-left:auto}
 </div>
 <div class="open-grid" aria-label="Opening showcase of female leads">
 <figure class="span3 ratio45 port-pos">
-<img src="media/open_baroque.jpg" alt="A model in baroque mirror-visor armor, gold filigree catching the light">
+<img src="media/open_baroque.jpg" alt="A model in baroque mirror-visor armor, gold filigree catching the light" loading="lazy" decoding="async">
 <figcaption>Baroque visor</figcaption>
 </figure>
 <figure class="span3 ratio45 port-pos">
-<img src="media/open_filigree.jpg" alt="A close portrait in a sculpted gold filigree eye mask">
+<img src="media/open_filigree.jpg" alt="A close portrait in a sculpted gold filigree eye mask" loading="lazy" decoding="async">
 <figcaption>Filigree</figcaption>
 </figure>
 <figure class="span6 ratio169">
-<video muted loop playsinline preload="none" data-lazy poster="media/open_visor_poster.jpg" aria-label="A model in a pink filigree visor, eyes glowing blue"><source src="media/open_visor.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/open_visor_poster.jpg" aria-label="A model in a pink filigree visor, eyes glowing blue"><source data-src="media/open_visor.mp4" type="video/mp4"></video>
 <figcaption>Pink visor</figcaption>
 </figure>
 <figure class="span2 ratio45">
-<img src="media/open_crt_girls.jpg" alt="Two women in gold satin seated between CRT monitors and keyboards">
+<img src="media/open_crt_girls.jpg" alt="Two women in gold satin seated between CRT monitors and keyboards" loading="lazy" decoding="async">
 <figcaption>The terminal</figcaption>
 </figure>
 <figure class="span2 ratio45">
-<video muted loop playsinline preload="none" data-lazy poster="media/open_chrome_poster.jpg" aria-label="A wet chrome cyborg blinks in close-up"><source src="media/open_chrome.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/open_chrome_poster.jpg" aria-label="A wet chrome cyborg blinks in close-up"><source data-src="media/open_chrome.mp4" type="video/mp4"></video>
 <figcaption>Chrome</figcaption>
 </figure>
 <figure class="span2 ratio45 port-pos">
-<video muted loop playsinline preload="none" data-lazy poster="media/open_morph_poster.jpg" aria-label="A silver runway bodysuit morphs as the model walks"><source src="media/open_morph.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/open_morph_poster.jpg" aria-label="A silver runway bodysuit morphs as the model walks"><source data-src="media/open_morph.mp4" type="video/mp4"></video>
 <figcaption>The morph</figcaption>
 </figure>
 <figure class="span2 ratio916 port-pos">
-<video muted loop playsinline preload="none" data-lazy poster="media/open_goldwalk_poster.jpg" aria-label="A model walks the runway in shattered-gold couture"><source src="media/open_goldwalk.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/open_goldwalk_poster.jpg" aria-label="A model walks the runway in shattered-gold couture"><source data-src="media/open_goldwalk.mp4" type="video/mp4"></video>
 <figcaption>Gold walk</figcaption>
 </figure>
 <figure class="bone">
-<video muted loop playsinline preload="none" data-lazy poster="media/open_bone_duo_poster.jpg" aria-label="Gold armor and a black turtleneck, a bone sculpture shifting in parallax"><source src="media/open_bone_duo.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/open_bone_duo_poster.jpg" aria-label="Gold armor and a black turtleneck, a bone sculpture shifting in parallax"><source data-src="media/open_bone_duo.mp4" type="video/mp4"></video>
 <figcaption>Gold and bone</figcaption>
 </figure>
 <figure class="span3 ratio34 port-pos">
-<video muted loop playsinline preload="none" data-lazy poster="media/open_palace_poster.jpg" aria-label="Opulent palace couture in a sci-fi court"><source src="media/open_palace.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/open_palace_poster.jpg" aria-label="Opulent palace couture in a sci-fi court"><source data-src="media/open_palace.mp4" type="video/mp4"></video>
 <figcaption>Palace</figcaption>
 </figure>
 <figure class="span3 ratio34 port-pos">
-<img src="media/open_pink_portrait.jpg" alt="A glossy close portrait in pink light">
+<img src="media/open_pink_portrait.jpg" alt="A glossy close portrait in pink light" loading="lazy" decoding="async">
 <figcaption>Temperance</figcaption>
 </figure>
 <figure class="span3 ratio11">
-<video muted loop playsinline preload="none" data-lazy poster="media/open_eyes_poster.jpg" aria-label="A freckled green-eyed living portrait"><source src="media/open_eyes.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/open_eyes_poster.jpg" aria-label="A freckled green-eyed living portrait"><source data-src="media/open_eyes.mp4" type="video/mp4"></video>
 <figcaption>The eyes</figcaption>
 </figure>
 <figure class="span3 ratio11">
-<video muted loop playsinline preload="none" data-lazy poster="media/open_bangs_poster.jpg" aria-label="A wet-hair, blunt-bangs living portrait"><source src="media/open_bangs.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/open_bangs_poster.jpg" aria-label="A wet-hair, blunt-bangs living portrait"><source data-src="media/open_bangs.mp4" type="video/mp4"></video>
 <figcaption>The bangs</figcaption>
 </figure>
 </div>
@@ -735,7 +745,7 @@ header .nav{margin-left:auto}
 </section>
 
 <section class="sig" aria-label="Signature transformation">
-<div class="sig-media"><video autoplay muted loop playsinline preload="none" data-lazy poster="media/baac65ef.jpg"><source src="media/a9a1ee77.mp4" type="video/mp4"></video></div>
+<div class="sig-media"><video muted loop playsinline preload="none" data-lazy poster="media/baac65ef.jpg"><source data-src="media/a9a1ee77.mp4" type="video/mp4"></video></div>
 <div class="sig-copy">
 <div class="eyebrow">Nicholas Tene · AI Cinema · Brooklyn</div>
 <h2>Actor-trained.<br>Machine-made.</h2>
@@ -753,33 +763,33 @@ header .nav{margin-left:auto}
 </div>
 <div class="channel-wrap">
 <div class="channel-bar" role="tablist" aria-label="Film channels">
-<button type="button" class="ch-btn" role="tab" aria-selected="false" data-ch="CH 03" data-title="Nickolazei" data-genre="Body horror" data-loop="media/nk_loop.mp4" data-poster="media/nk_poster.jpg" data-pv="pv-nk" data-log="A body-horror ballet. The performance doesn’t end when the eyes start to bleed.">
+<button type="button" class="ch-btn" role="tab" id="channel-03" aria-controls="channel-panel" aria-selected="false" tabindex="-1" data-ch="CH 03" data-title="Nickolazei" data-genre="Body horror" data-loop="media/nk_loop.mp4" data-poster="media/nk_poster.jpg" data-pv="pv-nk" data-log="A body-horror ballet. The performance doesn’t end when the eyes start to bleed.">
 <span class="ch-k">CH 03</span><span class="ch-n">Nickolazei</span>
 </button>
-<button type="button" class="ch-btn" role="tab" data-ch="CH 04" data-title="Project Dark" data-genre="Zombie romance" data-loop="media/dark_loop.mp4" data-poster="media/dark_poster.jpg" data-pv="pv-dark" data-log="They remember who they were, at the end of the world.">
+<button type="button" class="ch-btn" role="tab" id="channel-04" aria-controls="channel-panel" aria-selected="false" tabindex="-1" data-ch="CH 04" data-title="Project Dark" data-genre="Zombie romance" data-loop="media/dark_loop.mp4" data-poster="media/dark_poster.jpg" data-pv="pv-dark" data-log="They remember who they were, at the end of the world.">
 <span class="ch-k">CH 04</span><span class="ch-n">Project Dark</span>
 </button>
-<button type="button" class="ch-btn" role="tab" data-ch="CH 05" data-title="Nov 3 1985" data-genre="Found footage" data-loop="media/ff_loop.mp4" data-poster="media/ff_poster.jpg" data-pv="pv-ff" data-log="Found footage from a week that shouldn’t exist. The tape keeps recording.">
+<button type="button" class="ch-btn" role="tab" id="channel-05" aria-controls="channel-panel" aria-selected="false" tabindex="-1" data-ch="CH 05" data-title="Nov 3 1985" data-genre="Found footage" data-loop="media/ff_loop.mp4" data-poster="media/ff_poster.jpg" data-pv="pv-ff" data-log="Found footage from a week that shouldn’t exist. The tape keeps recording.">
 <span class="ch-k">CH 05</span><span class="ch-n">Nov 3 1985</span>
 </button>
-<button type="button" class="ch-btn is-on" role="tab" aria-selected="true" data-ch="CH 06" data-title="The Architect" data-genre="Fashion film · starring Regina" data-loop="media/arch_loop.mp4" data-poster="media/arch_poster.jpg" data-log="Fashion becomes a story of power, devotion, and the cost of winning.">
+<button type="button" class="ch-btn is-on" role="tab" id="channel-06" aria-controls="channel-panel" aria-selected="true" tabindex="0" data-ch="CH 06" data-title="The Architect" data-genre="Fashion film · starring Regina" data-loop="media/arch_loop.mp4" data-poster="media/arch_poster.jpg" data-log="Fashion becomes a story of power, devotion, and the cost of winning.">
 <span class="ch-k">CH 06</span><span class="ch-n">The Architect</span>
 </button>
-<button type="button" class="ch-btn" role="tab" data-ch="CH 07" data-title="The Space Between Us" data-genre="Psychological sci-fi romance" data-loop="media/space_loop.mp4" data-poster="media/space_poster.jpg" data-pv="pv-space" data-log="Two people, one city, and the distance between stars.">
+<button type="button" class="ch-btn" role="tab" id="channel-07" aria-controls="channel-panel" aria-selected="false" tabindex="-1" data-ch="CH 07" data-title="The Space Between Us" data-genre="Psychological sci-fi romance" data-loop="media/space_loop.mp4" data-poster="media/space_poster.jpg" data-pv="pv-space" data-log="Two people, one city, and the distance between stars.">
 <span class="ch-k">CH 07</span><span class="ch-n">The Space Between Us</span>
 </button>
-<button type="button" class="ch-btn" role="tab" data-ch="CH 08" data-title="Untitled UFO Short" data-genre="Trailer" data-loop="media/ufo_loop.mp4" data-poster="media/ufo_poster.jpg" data-pv="pv-ufo" data-log="A boy sees something in the sky. The night does not give him back.">
+<button type="button" class="ch-btn" role="tab" id="channel-08" aria-controls="channel-panel" aria-selected="false" tabindex="-1" data-ch="CH 08" data-title="Untitled UFO Short" data-genre="Trailer" data-loop="media/ufo_loop.mp4" data-poster="media/ufo_poster.jpg" data-pv="pv-ufo" data-log="A boy sees something in the sky. The night does not give him back.">
 <span class="ch-k">CH 08</span><span class="ch-n">Untitled UFO Short</span>
 </button>
-<button type="button" class="ch-btn" role="tab" data-ch="CH 09" data-title="The Toy Maker" data-genre="Trailer · 0:47" data-loop="media/toy_bg.mp4" data-poster="media/toy_poster.jpg" data-pv="pv-toy" data-log="One man leaves. The other keeps the workshop—and waits for decades.">
+<button type="button" class="ch-btn" role="tab" id="channel-09" aria-controls="channel-panel" aria-selected="false" tabindex="-1" data-ch="CH 09" data-title="The Toy Maker" data-genre="Trailer · 0:47" data-loop="media/toy_bg.mp4" data-poster="media/toy_poster.jpg" data-pv="pv-toy" data-log="One man leaves. The other keeps the workshop—and waits for decades.">
 <span class="ch-k">CH 09</span><span class="ch-n">The Toy Maker</span>
 </button>
-<button type="button" class="ch-btn" role="tab" data-ch="CH 10" data-title="The Audition" data-genre="One-room drama" data-loop="media/aud_loop.mp4" data-poster="media/aud_poster.jpg" data-pv="pv-aud" data-log="A man confronts the silence of an empty theatre — and realizes he no longer needs permission.">
+<button type="button" class="ch-btn" role="tab" id="channel-10" aria-controls="channel-panel" aria-selected="false" tabindex="-1" data-ch="CH 10" data-title="The Audition" data-genre="One-room drama" data-loop="media/aud_loop.mp4" data-poster="media/aud_poster.jpg" data-pv="pv-aud" data-log="A man confronts the silence of an empty theatre — and realizes he no longer needs permission.">
 <span class="ch-k">CH 10</span><span class="ch-n">The Audition</span>
 </button>
 </div>
 </div>
-<div class="crt-set">
+<div class="crt-set" role="tabpanel" id="channel-panel" aria-labelledby="channel-06" tabindex="0">
 <div class="crt-bezel">
 <video id="ch-vid" muted loop playsinline preload="none" poster="media/arch_poster.jpg" data-lazy aria-label="Channel preview"></video>
 <div class="ch-static" aria-hidden="true"></div>
@@ -817,34 +827,34 @@ header .nav{margin-left:auto}
 <p>Model, not muse. Runway proportions, an A24 documentary-fashion register, and a face that stays locked. Starring Regina.</p>
 </div>
 <div class="film-strip" aria-label="The Architect lookbook">
-<figure class="wide"><img src="media/lb_runway.jpg" alt="Three runway looks: jeweled vinyl, a beaded insect suit, and a glassy beetle carapace"></figure>
+<figure class="wide"><img src="media/lb_runway.jpg" alt="Three runway looks: jeweled vinyl, a beaded insect suit, and a glassy beetle carapace" loading="lazy" decoding="async"></figure>
 <figure>
-<video muted loop playsinline preload="none" data-lazy poster="media/arch_walk.jpg" aria-label="A model in an iridescent sheer dress turning on the runway"><source src="media/arch_walk.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/arch_walk.jpg" aria-label="A model in an iridescent sheer dress turning on the runway"><source data-src="media/arch_walk.mp4" type="video/mp4"></video>
 <figcaption>The walk</figcaption>
 </figure>
 <figure>
-<video muted loop playsinline preload="none" data-lazy poster="media/arch_poster.jpg" aria-label="A circle of guards as the floor shatters into cosmos"><source src="media/arch_loop.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/arch_poster.jpg" aria-label="A circle of guards as the floor shatters into cosmos"><source data-src="media/arch_loop.mp4" type="video/mp4"></video>
 <figcaption>The court</figcaption>
 </figure>
 <figure>
-<video muted loop playsinline preload="none" data-lazy poster="media/arch_wings.jpg" aria-label="Crystalline wings growing from a corseted figure"><source src="media/arch_wings.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/arch_wings.jpg" aria-label="Crystalline wings growing from a corseted figure"><source data-src="media/arch_wings.mp4" type="video/mp4"></video>
 <figcaption>The wings</figcaption>
 </figure>
 <figure>
-<video muted loop playsinline preload="none" data-lazy poster="media/arch_horde.jpg" aria-label="A visored figure leading a skeletal horde in mist"><source src="media/arch_horde.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/arch_horde.jpg" aria-label="A visored figure leading a skeletal horde in mist"><source data-src="media/arch_horde.mp4" type="video/mp4"></video>
 <figcaption>The horde</figcaption>
 </figure>
-<figure><img src="media/lb_gold.jpg" alt="A model in shattered gold couture before a white bone sculpture">
+<figure><img src="media/lb_gold.jpg" alt="A model in shattered gold couture before a white bone sculpture" loading="lazy" decoding="async">
 <figcaption>Gold and bone</figcaption></figure>
-<figure><img src="media/lb_alien.jpg" alt="Close portrait of a patterned alien headpiece and pale blue skin">
+<figure><img src="media/lb_alien.jpg" alt="Close portrait of a patterned alien headpiece and pale blue skin" loading="lazy" decoding="async">
 <figcaption>The oracle</figcaption></figure>
 <figure>
-<video muted loop playsinline preload="none" data-lazy poster="media/arch_tarot.jpg" aria-label="An alien fortune-teller sliding tarot cards through smoke"><source src="media/arch_tarot.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/arch_tarot.jpg" aria-label="An alien fortune-teller sliding tarot cards through smoke"><source data-src="media/arch_tarot.mp4" type="video/mp4"></video>
 <figcaption>The reading</figcaption>
 </figure>
-<figure><img src="media/lb_visor.jpg" alt="A model in a pink visor and clear halo collar against a blue sky">
+<figure><img src="media/lb_visor.jpg" alt="A model in a pink visor and clear halo collar against a blue sky" loading="lazy" decoding="async">
 <figcaption>Pink halo</figcaption></figure>
-<figure><img src="media/lb_fashion_visor.jpg" alt="Sculptural visor couture look from The Architect">
+<figure><img src="media/lb_fashion_visor.jpg" alt="Sculptural visor couture look from The Architect" loading="lazy" decoding="async">
 <figcaption>Visor</figcaption></figure>
 </div>
 <!-- Hidden until thearchitectfilm.com is live. Remove the comment marks to bring it back.
@@ -891,22 +901,22 @@ header .nav{margin-left:auto}
 </div>
 <div class="comm-grid">
 <article class="comm-card" data-pv="pv-tene" data-title="TENE / DENIM">
-<video muted loop playsinline preload="none" data-lazy poster="media/tene_poster.jpg" aria-label="A helmeted figure and cosmic tentacles in a denim campaign"><source src="media/tene_loop.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/tene_poster.jpg" aria-label="A helmeted figure and cosmic tentacles in a denim campaign"><source data-src="media/tene_loop.mp4" type="video/mp4"></video>
 <div class="no">TENE / DENIM</div>
 <div>
 <h3>TENE / DENIM</h3>
 <p>The only thing between us? Tentacles.</p>
 </div>
-<span class="pv-btn">▶ Preview</span>
+<a class="pv-btn" data-preview-link href="media/tene_prev.mp4" aria-label="Watch TENE / DENIM preview"><span aria-hidden="true">▶</span>&nbsp; Preview</a>
 </article>
 <article class="comm-card" data-pv="pv-receipt" data-title="Keep the Receipt">
-<video muted loop playsinline preload="none" data-lazy poster="media/receipt_still.jpg" aria-label="A beauty campaign built around a receipt for pores and dark circles"><source src="media/receipt_loop.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/receipt_still.jpg" aria-label="A beauty campaign built around a receipt for pores and dark circles"><source data-src="media/receipt_loop.mp4" type="video/mp4"></video>
 <div class="no">Beauty · Keep the Receipt</div>
 <div>
 <h3>Keep the Receipt</h3>
 <p>Pores, dark circles, texture, age: $0.00.</p>
 </div>
-<span class="pv-btn">▶ Preview</span>
+<a class="pv-btn" data-preview-link href="media/receipt_prev.mp4" aria-label="Watch Keep the Receipt preview"><span aria-hidden="true">▶</span>&nbsp; Preview</a>
 </article>
 </div>
 </section>
@@ -922,15 +932,15 @@ header .nav{margin-left:auto}
 </div>
 <div class="exp-grid">
 <figure class="exp-card">
-<video muted loop playsinline preload="none" data-lazy poster="media/exp_scream.jpg" aria-label="A man in a trench coat covers his ears and screams"><source src="media/exp_scream.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/exp_scream.jpg" aria-label="A man in a trench coat covers his ears and screams"><source data-src="media/exp_scream.mp4" type="video/mp4"></video>
 <span>The scream</span>
 </figure>
 <figure class="exp-card">
-<video muted loop playsinline preload="none" data-lazy poster="media/exp_levitate.jpg" aria-label="A metallic man levitates smoking over a city crosswalk"><source src="media/exp_levitate.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/exp_levitate.jpg" aria-label="A metallic man levitates smoking over a city crosswalk"><source data-src="media/exp_levitate.mp4" type="video/mp4"></video>
 <span>Crosswalk</span>
 </figure>
 <figure class="exp-card">
-<video muted loop playsinline preload="none" data-lazy poster="media/exp_night.jpg" aria-label="Two women in gold satin on a purple couch among 1980s computers"><source src="media/exp_night.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" data-lazy poster="media/exp_night.jpg" aria-label="Two women in gold satin on a purple couch among 1980s computers"><source data-src="media/exp_night.mp4" type="video/mp4"></video>
 <span>Night shift</span>
 </figure>
 </div>
@@ -947,7 +957,7 @@ header .nav{margin-left:auto}
 </div>
 <div class="story-grid">
 <article class="story-card" data-pv="pv-mesh" data-title="The Mesh">
-<video class="story-bg" muted loop playsinline preload="none" data-lazy poster="media/6d659502.jpg" aria-label="A sequin top on a hanger opens a giant eye"><source src="media/e3e36fec.mp4" type="video/mp4"></video>
+<video class="story-bg" muted loop playsinline preload="none" data-lazy poster="media/6d659502.jpg" aria-label="A sequin top on a hanger opens a giant eye"><source data-src="media/e3e36fec.mp4" type="video/mp4"></video>
 <div class="no">SHORT FILM · 1:14</div>
 <div class="card-bottom">
 <div>
@@ -958,29 +968,29 @@ header .nav{margin-left:auto}
 </div>
 </article>
 <article class="story-card" data-pv="pv-plumage" data-title="Plumage · The Black Swan">
-<img class="story-bg" src="media/a4352fc5.jpg" alt="A male ballet dancer transforms amid a storm of white feathers">
+<img class="story-bg" src="media/a4352fc5.jpg" alt="A male ballet dancer transforms amid a storm of white feathers" loading="lazy" decoding="async">
 <div class="no">BALLET FILM · 0:47</div>
 <div class="card-bottom">
 <div>
 <h3>Plumage</h3>
 <p>A dancer becomes the role in the middle of a performance—beautiful, physical, and slightly dangerous.</p>
 </div>
-<span class="pv-btn">▶ Preview</span>
+<a class="pv-btn" data-preview-link href="media/566359c7.mp4" aria-label="Watch Plumage preview"><span aria-hidden="true">▶</span>&nbsp; Preview</a>
 </div>
 </article>
 <article class="story-card" data-pv="pv-harvest" data-title="Dead Harvest">
-<video class="story-bg" muted loop playsinline preload="none" data-lazy poster="media/0df91545.jpg" aria-label="A horde marches up a driveway toward a cabin at night"><source src="media/0c760dcc.mp4" type="video/mp4"></video>
+<video class="story-bg" muted loop playsinline preload="none" data-lazy poster="media/0df91545.jpg" aria-label="A horde marches up a driveway toward a cabin at night"><source data-src="media/0c760dcc.mp4" type="video/mp4"></video>
 <div class="no">TRAILER · 1:25</div>
 <div class="card-bottom">
 <div>
 <h3>Dead Harvest</h3>
 <p>A son comes home for the weekend. His dad says he shouldn’t have come.</p>
 </div>
-<span class="pv-btn">▶ Preview</span>
+<a class="pv-btn" data-preview-link href="media/0fa1526d.mp4" aria-label="Watch Dead Harvest preview"><span aria-hidden="true">▶</span>&nbsp; Preview</a>
 </div>
 </article>
 <article class="story-card" data-pv="pv-walk" data-title="Walk for Me">
-<video class="story-bg" muted loop playsinline preload="none" data-lazy poster="media/3bf3e2da.jpg" aria-label="A model in gold couture dives on the runway to stop a glowing dart"><source src="media/adbd32ae.mp4" type="video/mp4"></video>
+<video class="story-bg" muted loop playsinline preload="none" data-lazy poster="media/3bf3e2da.jpg" aria-label="A model in gold couture dives on the runway to stop a glowing dart"><source data-src="media/adbd32ae.mp4" type="video/mp4"></video>
 <div class="no">FASHION ACTION · 0:29</div>
 <div class="card-bottom">
 <div>
@@ -1002,19 +1012,19 @@ header .nav{margin-left:auto}
 <p>A short edit of the stills that can stand alone.</p>
 </div>
 <div class="gal-grid">
-<figure><img src="media/gal_fur_coat.jpg" alt="A model with long white hair in an oversized white shaggy coat, shot from below" loading="lazy"></figure>
-<figure><img src="media/gal_clay_chair.jpg" alt="A jeweled figure in black vinyl sculpts a woman coated in glossy grey clay in a concrete room" loading="lazy"></figure>
-<figure><img src="media/gal_terminal.jpg" alt="Two models in translucent 90s techwear sit on beige computers and tangled cables" loading="lazy"></figure>
-<figure><img src="media/gal_fur_wrap.jpg" alt="Freckled model with white hair wraps herself in a white shaggy coat and looks back" loading="lazy"></figure>
-<figure><img src="media/gal_clay_lean.jpg" alt="A blond figure leans over a sleeping woman sealed in glossy grey clay" loading="lazy"></figure>
-<figure><img src="media/gal_fortune.jpg" alt="A feathered fortune-teller at a shop window, writing in a ledger"></figure>
-<figure><img src="media/gal_underwater.jpg" alt="A woman in a glass helmet suspended underwater"></figure>
-<figure><img src="media/gal_beauty.jpg" alt="Wet-skinned beauty close-up with freckles and a direct gaze"></figure>
-<figure><img src="media/gal_cosmic.jpg" alt="A glittering cosmic figure under a ring of small moons"></figure>
-<figure><img src="media/gal_smoke.jpg" alt="A woman in a dark bedroom, smoke and window light across her face"></figure>
-<figure><img src="media/gal_crystal.jpg" alt="A fortune-teller with fur and a crystal ball in a diner booth"></figure>
-<figure><img src="media/nk_centipede.jpg" alt="A many-limbed human centipede creature in an empty warehouse"></figure>
-<figure><img src="media/dark_hug.jpg" alt="A couple in a golden-hour embrace, seen from behind"></figure>
+<figure><img src="media/gal_fur_coat.jpg" alt="A model with long white hair in an oversized white shaggy coat, shot from below" loading="lazy" decoding="async"></figure>
+<figure><img src="media/gal_clay_chair.jpg" alt="A jeweled figure in black vinyl sculpts a woman coated in glossy grey clay in a concrete room" loading="lazy" decoding="async"></figure>
+<figure><img src="media/gal_terminal.jpg" alt="Two models in translucent 90s techwear sit on beige computers and tangled cables" loading="lazy" decoding="async"></figure>
+<figure><img src="media/gal_fur_wrap.jpg" alt="Freckled model with white hair wraps herself in a white shaggy coat and looks back" loading="lazy" decoding="async"></figure>
+<figure><img src="media/gal_clay_lean.jpg" alt="A blond figure leans over a sleeping woman sealed in glossy grey clay" loading="lazy" decoding="async"></figure>
+<figure><img src="media/gal_fortune.jpg" alt="A feathered fortune-teller at a shop window, writing in a ledger" loading="lazy" decoding="async"></figure>
+<figure><img src="media/gal_underwater.jpg" alt="A woman in a glass helmet suspended underwater" loading="lazy" decoding="async"></figure>
+<figure><img src="media/gal_beauty.jpg" alt="Wet-skinned beauty close-up with freckles and a direct gaze" loading="lazy" decoding="async"></figure>
+<figure><img src="media/gal_cosmic.jpg" alt="A glittering cosmic figure under a ring of small moons" loading="lazy" decoding="async"></figure>
+<figure><img src="media/gal_smoke.jpg" alt="A woman in a dark bedroom, smoke and window light across her face" loading="lazy" decoding="async"></figure>
+<figure><img src="media/gal_crystal.jpg" alt="A fortune-teller with fur and a crystal ball in a diner booth" loading="lazy" decoding="async"></figure>
+<figure><img src="media/nk_centipede.jpg" alt="A many-limbed human centipede creature in an empty warehouse" loading="lazy" decoding="async"></figure>
+<figure><img src="media/dark_hug.jpg" alt="A couple in a golden-hour embrace, seen from behind" loading="lazy" decoding="async"></figure>
 </div>
 </section>
 
@@ -1090,10 +1100,14 @@ header .nav{margin-left:auto}
 </div>
 <label><span>Brand or project</span><input type="text" name="brand_or_project"></label>
 <label><span>Message</span><textarea name="message" rows="5" placeholder="Tell me about the collection, timeline, and where the film will live." required></textarea></label>
+<div class="form-actions">
 <button type="submit" class="button primary">Send by email ↗</button>
+<button type="button" class="button" id="copy-inquiry">Copy inquiry</button>
+</div>
+<textarea class="copy-fallback" id="copy-fallback" aria-label="Prepared inquiry, select and copy" rows="5" readonly hidden></textarea>
 <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
 </form>
-<p class="tiny">Send opens your email app with the message ready to go. Or just email me. I read everything.</p>
+<p class="tiny">Send opens your email app with the message ready to go. If you use webmail, copy your inquiry instead. No message is sent from this site.</p>
 </section>
 </main>
 <footer>
@@ -1118,7 +1132,7 @@ header .nav{margin-left:auto}
 <template id="pv-plumage"><source src="media/566359c7.mp4" type="video/mp4"></template>
 <template id="pv-harvest"><source src="media/0fa1526d.mp4" type="video/mp4"></template>
 <template id="pv-walk"><source src="media/04d5a62d.mp4" type="video/mp4"></template>
-<dialog id="pv"><div class="pv-top"><span id="pv-title">Preview</span><button type="button" id="pv-close">Close ✕</button></div><video id="pv-video" controls playsinline></video></dialog>
+<dialog id="pv" aria-labelledby="pv-title"><div class="pv-top"><span id="pv-title">Preview</span><button type="button" id="pv-close">Close ✕</button></div><video id="pv-video" controls playsinline></video></dialog>
 
 <script>
 (function(){
@@ -1260,59 +1274,100 @@ header .nav{margin-left:auto}
 <script>
 /* Channels, lazy video, showreel, site score */
 (function(){
-  var reduce=false;
-  try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  var motion=window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var reduce=!!(motion && motion.matches);
 
-  /* If muted autoplay is rejected (iPhone Low Power Mode), show a tap-to-play control.
-     Skip the showreel and preview dialog — they already have their own play buttons. */
+  /* Ambient footage is opt-in for reduced motion and loads only near the viewport. */
+  var ambient=Array.from(document.querySelectorAll('video[data-lazy]'));
   function tapBox(v){
     if(!v || v.id==='reel-vid' || v.id==='regina-vid' || v.id==='regina-teaser-vid' || v.id==='pv-video') return null;
     return v.closest('figure, article.comm-card, .crt-bezel, .sig-media, .story-card, .hero-art') || v.parentElement;
   }
-  function clearTap(v){
-    var box=tapBox(v);
-    if(box) box.classList.remove('needs-tap');
+  function loadAmbient(v){
+    var source=v.querySelector('source[data-src]');
+    if(source && !source.getAttribute('src')){
+      source.src=source.dataset.src; v.load();
+    } else if(v.dataset.loop && !v.getAttribute('src')){
+      v.src=v.dataset.loop;
+    }
+  }
+  function nearViewport(v){
+    var rect=v.getBoundingClientRect();
+    return rect.bottom>=-180 && rect.top<=window.innerHeight+180 && rect.right>=0 && rect.left<=window.innerWidth;
+  }
+  function eligible(v){ return !document.hidden && nearViewport(v); }
+  function updateTap(v,playing){
+    var box=tapBox(v); if(!box) return;
+    var button=box.querySelector('.tap-play');
+    if(button){
+      button.textContent=playing?'Pause':'Play';
+      button.setAttribute('aria-label',(playing?'Pause clip: ':'Play clip: ')+(v.getAttribute('aria-label')||'film loop'));
+    }
+    box.classList.toggle('needs-tap',reduce||!playing);
   }
   function markNeedsTap(v){
-    var box=tapBox(v);
-    if(!box) return;
-    box.classList.add('needs-tap');
-    if(box.querySelector('.tap-play')) return;
-    var b=document.createElement('button');
-    b.type='button';
-    b.className='tap-play';
-    b.setAttribute('aria-label','Play clip');
-    b.textContent='Play';
-    b.addEventListener('click',function(e){
-      e.preventDefault();
-      e.stopPropagation();
-      v.muted=true;
-      var p=v.play();
-      if(p&&p.then) p.then(function(){ clearTap(v); }).catch(function(){});
-    });
-    box.appendChild(b);
+    var box=tapBox(v); if(!box) return;
+    if(!box.querySelector('.tap-play')){
+      var b=document.createElement('button');
+      b.type='button'; b.className='tap-play';
+      b.addEventListener('click',function(e){
+        e.preventDefault(); e.stopPropagation();
+        if(!v.paused){ v.pause(); v.dataset.manual=''; updateTap(v,false); return; }
+        loadAmbient(v); v.muted=true; v.dataset.manual='1';
+        var p=v.play(); if(p&&p.then) p.then(function(){updateTap(v,!v.paused)}).catch(function(){v.dataset.manual='';updateTap(v,false)});
+      });
+      box.appendChild(b);
+    }
+    updateTap(v,!v.paused);
+  }
+  function pauseAmbient(v){
+    v.pause(); v.dataset.manual='';
+    if(reduce) markNeedsTap(v);
   }
   function tryAutoplay(v){
-    var p=v.play();
-    if(p&&p.then) p.then(function(){ clearTap(v); }).catch(function(){ markNeedsTap(v); });
+    if(v.dataset.hold==='1') return;
+    if(reduce||!eligible(v)){
+      if(!(reduce&&eligible(v)&&v.dataset.manual==='1')) pauseAmbient(v);
+      return;
+    }
+    loadAmbient(v);
+    var p=v.play(); if(p&&p.then) p.then(function(){
+      if(!eligible(v)||reduce) pauseAmbient(v);
+      else updateTap(v,!v.paused);
+    }).catch(function(){if(eligible(v)&&!reduce) markNeedsTap(v)});
   }
-
-  /* Lazy play/pause — no offscreen playback, preload none already in markup */
+  function refreshAmbient(){
+    ambient.forEach(function(v){if(v.dataset.hold!=='1') tryAutoplay(v)});
+  }
   if('IntersectionObserver' in window){
     var vio=new IntersectionObserver(function(entries){
       entries.forEach(function(en){
-        var v=en.target;
-        if(v.dataset.hold==='1') return;
-        if(en.isIntersecting) tryAutoplay(v);
-        else v.pause();
+        if(en.target.dataset.hold==='1') return;
+        if(en.isIntersecting) tryAutoplay(en.target);
+        else pauseAmbient(en.target);
       });
     },{rootMargin:'180px 0px',threshold:0.12});
-    document.querySelectorAll('video[data-lazy],video.story-bg,.film-strip video,.exp-card video,.comm-card video,#ch-vid,#reel-vid,#regina-vid,#regina-teaser-vid,.sig-media video,.hero-art.swan-art video,.open-grid video').forEach(function(v){
-      v.setAttribute('preload','none');
-      vio.observe(v);
-    });
+    ambient.forEach(function(v){vio.observe(v)});
     window.__ntVio=vio;
+  }else{
+    window.addEventListener('scroll',refreshAmbient,{passive:true});
+    window.addEventListener('resize',refreshAmbient);
   }
+  if(reduce) ambient.forEach(markNeedsTap);
+  if(motion){
+    var onMotionChange=function(){
+      reduce=motion.matches;
+      ambient.forEach(function(v){
+        if(v.dataset.hold==='1') return;
+        if(reduce){pauseAmbient(v);markNeedsTap(v)}
+        else tryAutoplay(v);
+      });
+    };
+    if(motion.addEventListener) motion.addEventListener('change',onMotionChange);
+    else if(motion.addListener) motion.addListener(onMotionChange);
+  }
+  document.addEventListener('visibilitychange',refreshAmbient);
+  refreshAmbient();
 
   /* Preview dialog — any [data-pv], keep sound on explicit play */
   var d=document.getElementById('pv'), pv=document.getElementById('pv-video'), pt=document.getElementById('pv-title');
@@ -1320,7 +1375,7 @@ header .nav{margin-left:auto}
   document.querySelectorAll('[data-pv]:not(.ch-btn)').forEach(function(c){
     c.addEventListener('click',function(e){
       var link=e.target.closest && e.target.closest('a');
-      if(link && (!link.classList.contains('film-preview') || !d.showModal || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
+      if(link && (!(link.classList.contains('film-preview') || link.hasAttribute('data-preview-link')) || !d.showModal || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
       var tp=document.getElementById(c.dataset.pv); if(!tp) return;
       if(link)e.preventDefault();
       pv.innerHTML=''; pv.appendChild(tp.content.cloneNode(true)); pv.load();
@@ -1341,7 +1396,7 @@ header .nav{margin-left:auto}
     if(!vid) return;
     vid.dataset.hold='';
     vid.controls=false; vid.loop=true; vid.muted=true;
-    if(vid.dataset.loop) vid.src=vid.dataset.loop;
+    vid.pause(); vid.removeAttribute('src'); vid.load();
     var frame=vid.closest('.reel-frame'); if(frame) frame.classList.remove('is-playing');
     var btn=(vid.closest('.reel-frame')||document).querySelector('.reel-play')||document.getElementById(vid.id==='reel-vid'?'reel-play':vid.id==='regina-teaser-vid'?'regina-teaser-play':'regina-play');
     if(btn) btn.style.display='';
@@ -1349,7 +1404,7 @@ header .nav{margin-left:auto}
   function bindSoundReel(vidId, btnId, frameId){
     var vid=document.getElementById(vidId), btn=document.getElementById(btnId), frame=document.getElementById(frameId);
     if(!vid) return;
-    if(!vid.querySelector('source') && vid.dataset.loop) vid.src=vid.dataset.loop;
+    // The ambient loop source is assigned by tryAutoplay only when eligible.
     function play(){
       ['reel-vid','regina-vid','regina-teaser-vid'].forEach(function(id){
         if(id===vidId) return;
@@ -1370,7 +1425,7 @@ header .nav{margin-left:auto}
     function reset(){
       resetSoundReel(vid);
       duck(false);
-      var p=vid.play(); if(p&&p.catch)p.catch(function(){});
+      tryAutoplay(vid);
     }
     if(btn) btn.addEventListener('click',function(e){e.stopPropagation();play()});
     vid.addEventListener('ended',reset);
@@ -1402,13 +1457,16 @@ header .nav{margin-left:auto}
   var tuneTimer=null;
   function tune(btn){
     if(!btn||!chVid) return;
-    buttons.forEach(function(b){b.classList.toggle('is-on',b===btn);b.setAttribute('aria-selected',String(b===btn))});
+    buttons.forEach(function(b){b.classList.toggle('is-on',b===btn);b.setAttribute('aria-selected',String(b===btn));b.tabIndex=b===btn?0:-1});
+    var panel=document.getElementById('channel-panel'); if(panel) panel.setAttribute('aria-labelledby',btn.id);
     if(bezel) bezel.classList.add('is-tuning');
     clearTimeout(tuneTimer);
     var apply=function(){
       chVid.pause();
       chVid.poster=btn.dataset.poster||'';
-      chVid.src=btn.dataset.loop;
+      chVid.dataset.loop=btn.dataset.loop;
+      chVid.removeAttribute('src'); chVid.load();
+      chVid.dataset.manual='';
       chVid.muted=true;
       chVid.dataset.hold='';
       tryAutoplay(chVid);
@@ -1437,7 +1495,18 @@ header .nav{margin-left:auto}
   }
   function markEnd(){ if(chBar&&chWrap) chWrap.classList.toggle('at-end',chBar.scrollLeft+chBar.clientWidth>=chBar.scrollWidth-4); }
   if(chBar){ chBar.addEventListener('scroll',markEnd,{passive:true}); window.addEventListener('resize',markEnd); }
-  buttons.forEach(function(b){b.addEventListener('click',function(){tune(b);showInBar(b,true)})});
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){tune(b);showInBar(b,true)});
+    b.addEventListener('keydown',function(e){
+      var i=buttons.indexOf(b), next;
+      if(e.key==='ArrowRight') next=buttons[(i+1)%buttons.length];
+      else if(e.key==='ArrowLeft') next=buttons[(i+buttons.length-1)%buttons.length];
+      else if(e.key==='Home') next=buttons[0];
+      else if(e.key==='End') next=buttons[buttons.length-1];
+      else return;
+      e.preventDefault(); tune(next); next.focus({preventScroll:true}); showInBar(next,true);
+    });
+  });
   var firstOn=document.querySelector('.ch-btn.is-on')||buttons[0];
   tune(firstOn);
   showInBar(firstOn,false); markEnd();
@@ -1523,28 +1592,42 @@ header .nav{margin-left:auto}
 
 </script>
 <script>
-/* Contact form: open the visitor's email app with the message filled in.
-   A plain mailto form post sends nothing on most phones, so build the email here. */
+/* Contact: prepare an email or copy it for webmail; no remote service receives form data. */
 (function(){
   var f=document.getElementById('contact-form'), st=document.getElementById('form-status');
   if(!f||!st) return;
-  var to='nicholastene@gmail.com';
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
+  var to='nicholastene@gmail.com', copy=document.getElementById('copy-inquiry'), fallback=document.getElementById('copy-fallback');
+  function prepare(){
     st.className='form-status';
-    if(!f.checkValidity()){
+    var v=function(n){return (f.elements[n].value||'').trim();};
+    if(!f.checkValidity() || !v('name') || !v('message')){
       st.className='form-status err';
       st.textContent='Please add your name, a valid email, and a message.';
-      var bad=f.querySelector(':invalid'); if(bad) bad.focus();
-      return;
+      var bad=f.querySelector(':invalid')||(!v('name')?f.elements.name:f.elements.message); if(bad) bad.focus();
+      return null;
     }
-    var v=function(n){return (f.elements[n].value||'').trim();};
     var name=v('name'), email=v('email'), brand=v('brand_or_project'), msg=v('message');
     var subject='New project inquiry'+(brand?' · '+brand:'')+' · '+name;
     var body='Name: '+name+'\nEmail: '+email+(brand?'\nBrand or project: '+brand:'')+'\n\n'+msg;
-    var href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    return {subject: subject, body: body};
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); var inquiry=prepare(); if(!inquiry) return;
+    var href='mailto:'+to+'?subject='+encodeURIComponent(inquiry.subject)+'&body='+encodeURIComponent(inquiry.body);
+    st.textContent='Your email app should open. Send the message there; if nothing opens, use Copy inquiry.';
     window.location.href=href;
-    st.innerHTML='Your email app should open with the message ready to send. If it didn’t, email <a href="'+href.replace(/"/g,'&quot;')+'">'+to+'</a> directly.';
+  });
+  copy.addEventListener('click',async function(){
+    var inquiry=prepare(); if(!inquiry) return;
+    var value='To: '+to+'\nSubject: '+inquiry.subject+'\n\n'+inquiry.body;
+    try{
+      if(!navigator.clipboard) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(value);
+      fallback.hidden=true; st.textContent='Inquiry copied. Paste it into your email or webmail and send it.';
+    }catch(e){
+      fallback.value=value; fallback.hidden=false; fallback.focus(); fallback.select();
+      st.textContent='Copy the selected inquiry and paste it into your email or webmail.';
+    }
   });
 })();
 </script>
